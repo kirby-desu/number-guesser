@@ -13,7 +13,7 @@
 ## Requirements
 
 1. [**Rust**](https://rust-lang.org/), Tested with: 1.100.1 and 1.99.1
-2. Platform: Windows x86_64
+2. Supported Platforms: Windows x86_64
 3. Toolchain: MSVC
 
 - **DISCLAIMER**: Developer and Company doesn't guarantee that this program will work perfectly on your PC; We recommend installing the source code and building the program specifically for your machine.
