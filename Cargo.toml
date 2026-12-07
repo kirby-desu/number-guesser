@@ -1,6 +1,6 @@
 [package]
 name = "number-guesser"
-version = "1.0.0"
+version = "0.0.0"
 edition = "2024"
 authors = ["KirbyDev", "WoW32 Entertainment"]
 description = "A terminal-based game, you need to guess a number out of 100!"

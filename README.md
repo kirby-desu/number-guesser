@@ -12,7 +12,7 @@
 
 ## Requirements
 
-1. [**Rust**](https://rust-lang.org/), Tested with: 1.100.1 and 1.99.1
+1. [**Rust**](https://rust-lang.org/), Recommended versions: 1.100.1, 1.99.1
 2. Supported Platforms: Windows x86_64
 3. Toolchain: MSVC
 

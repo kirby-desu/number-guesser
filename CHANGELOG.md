@@ -2,16 +2,12 @@
 
 - All notable changes to this project will be documented here.
 
-## [**V1.0**] - 2026.12.08
+## [**v1.1**] - 2026.12.08
 
 ### What's New?
 
-- **RELEASE V1.0!**
-
-1. New comments to numbers were added!
-2. Attempts was deleted.
-3. A few function names and variable names were changed!
-4. Colorized text was temporarily deprecated.
-5. `Secret number` type was changed from u8 to u32
-6. File Manager was added!
-7. Program Flags were added!(`-about`,`-version`,`-rules`)
+1. A few changes in README.md!
+2. New `about` flag was added!(`-abt`)!
+3. Information 'about' game was moved to a separate file!
+4. Announcement: Colorized text is making a comeback!
+5. Announcement: Linux support is coming!
