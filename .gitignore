@@ -1,8 +1,10 @@
-# Build Trash
+# Build Folders
 /target
 /debug
+/build
 
-/builds
+# Other
+/resources
 
 # Archive
 *.zip
@@ -16,7 +18,6 @@
 /.vs
 /.idea
 
-# Build Scripts
+# Scripts
 *.bat
-*.sh
 *.py

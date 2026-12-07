@@ -1,8 +1,8 @@
 [package]
 name = "number-guesser"
-version = "0.2.0"
+version = "1.0.0"
 edition = "2024"
-authors = ["KirbyDev", "WoW64 Entertainment"]
+authors = ["KirbyDev", "WoW32 Entertainment"]
 description = "A terminal-based game, you need to guess a number out of 100!"
 license = "MIT License"
 
@@ -17,5 +17,4 @@ debug = false
 overflow-checks = false
 
 [dependencies]
-owo-colors = "4.4.2"
 rand = "0.10.4"

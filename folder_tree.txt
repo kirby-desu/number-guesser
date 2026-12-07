@@ -1,0 +1,8 @@
+CurrentGameDir/
+    executable.exe
+    assets/
+        rules.tff
+    start.bat
+
+NOTE:
+- All files are searched from executable.exe

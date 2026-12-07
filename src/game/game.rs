@@ -1,79 +1,76 @@
+// Game.rs //
 use rand::{self, RngExt};
+
 use std::io::{self, Write};
+use std::cmp::Ordering;
 
-use owo_colors::{self, OwoColorize};
+pub fn start() {
+    println!("\n\u{00A9} Copyright 2026 WoW32 Entertainment. All rights reserved.\n");
+    println!("--- Guess a secret number between 0 and 100! ---\n");
 
-pub fn game_start()
-{
-    println!("{0}", "\n\u{00A9} Copyright 2026 WoW64 Entertainment. All rights reserved.\n".white().bold().underline());
-    println!("{0}", "--- Number Guesser, the game!\nYou need to guess a number from 0 to 100! ---\n".blue());
-
-    game_loop();
+    game_main();
 }
 
-fn game_loop()
-{
-    let number_to_guess = rand::rng().random_range(0b0..=0b1100100);
-    let mut buff = String::new();
-    let mut attempts: i8 = 10;
 
-    loop // Eternal loop, `break` is required here
-    {
-        if attempts <= 0
-        {
-            println!("{0}\n{1}: {2}\n\n", "Oops... No attempts left!".yellow(), "Attempts left".white().bold(), attempts.cyan());
+fn game_main() {
+    let secret_number: u32 = rand::rng().random_range(0b0..=0b1100100);
+    let mut buffer: String = String::new();
+    let mut var: String = String::from("Type Your Number");
 
-            // Pause after break //
-            print!("{0}", "Press ENTER to exit: ".white().bold());
-            io::stdout().flush().expect("Unable to flush!");
-            io::stdin()
-                .read_line(&mut buff)
-                .expect("Couldn't to read a line!");
-             // End //
-            
-            break;
-        }
-        buff.clear();
+    loop {
+        buffer.clear();
 
-        // Input //
-        print!("Type Number(Attempts left: {attempts}): ");
+        print!("{var}: ");
         io::stdout().flush().expect("Unable to flush!");
-        io::stdin()
-            .read_line(&mut buff)
-            .expect("Unable to read a line!");
-        // END //
-        
-        match buff.as_str().trim().parse::<i32>()
+        io::stdin().read_line(&mut buffer).expect("Unable to read a line!");
+
+        match buffer.as_str().trim().parse::<u32>()
         {
             Ok(value) => {
-                if value > number_to_guess
+                if var != "Type Your Number"
                 {
-                    attempts -= 1;
-                    println!("{0}\n{1}: {2}\n", "Your number is too high!".red(), "Attempts left".white().bold(), attempts.cyan());
-                    continue;
+                    var = String::from("Type Your Number");
                 }
-                else if value < number_to_guess
-                {
-                    attempts -= 1;
-                    println!("{0}\n{1}: {2}\n", "Your number is too low!".red(), "Attempts left".white().bold(), attempts.cyan());
-                    continue;
-                }
-                else
-                {
-                    println!("{0}: {1}\n", "You won! The number was".green().bold(), number_to_guess.white().bold());
-                    
-                    // Pause after break //
-                    print!("{0}", "Press ENTER to exit: ".white().bold());
-                    io::stdout().flush().expect("Unable to flush!");
-                    io::stdin()
-                        .read_line(&mut buff)
-                        .expect("Couldn't to read a line!");
-                    // End //
 
-                    break;
+                match value.cmp(&secret_number)
+                {
+                    Ordering::Equal => {
+                        println!("YOU WON! Secret number was: {secret_number}\n");
+
+                        print!("Press ENTER to exit: ");
+                        io::stdout().flush().expect("Unable to flush!");
+                        io::stdin().read_line(&mut buffer).expect("Unable to read a line!");
+
+                        break;
+                    },
+
+                    _ if value.abs_diff(secret_number) <= 2 => {
+                        println!("AND...\n");
+                        continue;
+                    },
+                    _ if value.abs_diff(secret_number) <= 5 => {
+                        println!("YOU'RE SO CLOSE TO WINNING!\n");
+                        continue;
+                    },
+                    _ if value.abs_diff(secret_number) > 100 => {
+                        println!("Bruh.. You've not seen the rules, don't you?\n");
+                        continue;
+                    },
+
+                    Ordering::Less => {
+                        println!("Higher!\n");
+                        continue;
+                    },
+                    Ordering::Greater => {
+                        println!("Lower!\n");
+                        continue;
+                    }
                 }
-            },
-            Err(_) => { println!("{0}\n", "Hey! It's not a number, isn't it?".red().bold()); attempts -= 2; continue;},
+            }
+            Err(_) => {
+                println!("Oops... looks like something went wrong!\n");
+                var = String::from("Retype Your Number"); 
+            }
         }
     }
 }
