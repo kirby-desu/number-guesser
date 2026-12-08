@@ -2,6 +2,8 @@
 
 use std::{fs, env, path::Path};
 
+use owo_colors::OwoColorize;
+
 pub fn load_file(file_path: &Path) -> String {
     let exe_path = env::current_exe()
         .expect("Unable to get executable path");
@@ -14,7 +16,7 @@ pub fn load_file(file_path: &Path) -> String {
     match fs::read_to_string(file_path) {
         Ok(value) => value,
         Err(error) => {
-            println!("Unable to read file: {error}");
+            println!("{0}: {error}", "Unable to read file".red());
             "Error! Nothing to return!".to_string()
         }
     }

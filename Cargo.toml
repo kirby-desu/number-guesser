@@ -17,4 +17,5 @@ debug = false
 overflow-checks = false
 
 [dependencies]
+owo-colors = "4.4.2"
 rand = "0.10.4"
