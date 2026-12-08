@@ -12,6 +12,7 @@ cargo build --release || {
 
 # Executable
 cp -f "target/release/number-guesser" "$GAME_DIR" || exit 1
+chmod -x "$GAME_DIR/number-guesser"
 
 # Game Resources
 cp -f "LICENSE" "$GAME_DIR/" || exit 1
