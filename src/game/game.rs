@@ -5,7 +5,7 @@ use std::io::{self, Write};
 use std::cmp::Ordering;
 
 pub fn start() {
-    println!("\n\u{00A9} Copyright 2026 WoW32 Entertainment. All rights reserved.\n");
+    println!("\n\u{00A9} Copyright 2026 {0}. All rights reserved.\n", env!("CARGO_PKG_AUTHORS"));
     println!("--- Guess a secret number between 0 and 100! ---\n");
 
     game_main();
