@@ -3,9 +3,6 @@
 /debug
 /build
 
-# Other
-/resources
-
 # Archive
 *.zip
 *.tar.gz
@@ -17,7 +14,3 @@
 /.venv
 /.vs
 /.idea
-
-# Scripts
-*.bat
-*.py

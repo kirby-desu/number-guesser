@@ -1,0 +1,2 @@
+Number Guesser - is a game where you have to guess a secret number from 0 to 100!
+A Game was written on Rust language. A Game tested on Windows x86-64, Rust(1.99.1) and Rust later(1.100.1)
